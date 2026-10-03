@@ -1,0 +1,159 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body {
+  color: #304f69;
+  font-family: Georgia, "Times New Roman", serif;
+  background: radial-gradient(ellipse at 50% 47%, #fff 0%, #e6f6ff 45%, #a8d8f1 100%);
+}
+
+.back {
+  position: absolute;
+  z-index: 3;
+  top: 22px;
+  left: 24px;
+  color: #315e7b;
+  font: 16px Arial, sans-serif;
+}
+
+main { display: grid; place-items: center; width: 100%; height: 100%; height: 100dvh; padding: 24px; }
+.faith-panel { width: min(640px, 100%); text-align: center; }
+h1 {
+  margin: 0 0 24px;
+  font-size: clamp(23px, 3vw, 32px);
+  font-weight: normal;
+  text-shadow: 0 1px #fff;
+}
+
+.faith-progress {
+  position: relative;
+  height: 54px;
+  overflow: hidden;
+  border: 1px solid #789eb4;
+  border-radius: 5px;
+  background: linear-gradient(#d1e5ee, #fff 48%, #e4edf1 52%, #c5dce8);
+  box-shadow: inset 0 2px 5px #38637b30, 0 1px 0 #fff;
+}
+.faith-fill { width: 0; height: 100%; transition: width .4s ease; background: linear-gradient(#94d3f6, #3b98ce 49%, #1979af 50%, #66b9e8); }
+.faith-value { position: absolute; inset: 0; display: grid; place-items: center; font: bold 25px Arial, sans-serif; color: #2c4d62; }
+
+.redeem {
+  display: block;
+  width: 100%;
+  min-height: 58px;
+  margin-top: 18px;
+  border: 1px solid #b99741;
+  border-radius: 5px;
+  color: #685015;
+  background: linear-gradient(#fff5cc, #f4db92 48%, #e5c26b 51%, #f4df9f);
+  box-shadow: inset 0 1px #fff, 0 2px 3px #688fa52b;
+  font: bold 25px Georgia, "Times New Roman", serif;
+  text-shadow: 0 1px #fff6d4;
+  cursor: pointer;
+}
+.redeem:hover { filter: brightness(1.05); }
+.redeem:active { background: linear-gradient(#d9b557, #f4df9f); box-shadow: inset 0 2px 4px #80671e38; }
+.redeem:focus-visible, .back:focus-visible { outline: 3px solid #428ab6; outline-offset: 4px; }
+
+.clouds { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+.cloud {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: auto;
+  max-width: none;
+  user-select: none;
+  transform: translate(calc(-50% + var(--start-x)), calc(-50% + var(--start-y)));
+  animation: part-clouds 1.8s cubic-bezier(.45, 0, .2, 1) 2s both;
+}
+.cloud-one { width: clamp(300px, 32vw, 620px); --start-x: -44%; --start-y: -38%; --end-x: -54vw; --end-y: -38vh; }
+.cloud-two { width: clamp(320px, 35vw, 650px); --start-x: 40%; --start-y: -36%; --end-x: 54vw; --end-y: -26vh; }
+.cloud-three { width: clamp(380px, 42vw, 760px); --start-x: 3%; --start-y: 4%; --end-x: 0vw; --end-y: -59vh; }
+.cloud-four { width: clamp(280px, 27vw, 460px); --start-x: -31%; --start-y: 28%; --end-x: -39vw; --end-y: 59vh; }
+.cloud-five { width: clamp(320px, 32vw, 580px); --start-x: 37%; --start-y: 42%; --end-x: 44vw; --end-y: 56vh; }
+
+@keyframes part-clouds {
+  to { transform: translate(calc(-50% + var(--end-x)), calc(-50% + var(--end-y))); }
+}
+
+@media (max-width: 600px) {
+  main { padding: 20px; }
+  h1 { margin-bottom: 20px; line-height: 1.35; }
+  .faith-progress { height: 48px; }
+  .redeem { min-height: 52px; font-size: 23px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cloud { animation-duration: .01s; }
+}
+
+.is-playing .back, .is-playing .clouds, .is-playing .faith-panel > .redeem { display: none; }
+.is-playing .faith-panel { position: fixed; top: 16px; left: 20px; z-index: 60; width: min(300px, calc(100vw - 90px)); text-align: left; }
+.is-playing .faith-panel h1 { margin: 0 0 7px; font: 14px Arial, sans-serif; color: #fff; text-shadow: 0 1px 2px #000; }
+.is-playing .faith-progress { height: 30px; }
+.is-playing .faith-value { font-size: 17px; }
+
+.activity-modal { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 82px 16px 16px; background: #172128f5; }
+.journey-scenes { width: min(calc(100vw - 32px), calc((100dvh - 98px) * 16 / 9)); }
+.scene { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 2px solid #b89d60; box-shadow: 0 4px 24px #0009; background: #182020; }
+.scene-image { display: block; width: 100%; height: 100%; object-fit: fill; user-select: none; }
+.close-activity { position: absolute; top: 18px; right: 20px; width: 34px; height: 32px; padding: 0; border: 1px solid #b99741; color: #665018; background: linear-gradient(#fff6d0, #e5c26b); font: 25px Arial, sans-serif; }
+.trash-target { position: absolute; left: 13.8%; top: 35.4%; width: 5.5%; height: 13%; border-radius: 3px; }
+.trash-target.drop-hover { outline: 3px solid #ffe789; box-shadow: 0 0 18px #ffdc60; }
+.money-piece { position: absolute; left: 74.2%; top: 75.6%; width: 6.5%; min-width: 30px; aspect-ratio: 650 / 885; padding: 0; border: 0; background: transparent; transform: translate(-50%, -50%); perspective: 650px; touch-action: none; user-select: none; z-index: 2; }
+.money-model { display: block; position: relative; width: 100%; height: 100%; transform-style: preserve-3d; animation: money-turn 3s linear infinite; }
+.money-face { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; pointer-events: none; }
+.money-front { transform: translateZ(1.5px); }
+.money-back { transform: rotateY(180deg) translateZ(1.5px); }
+.money-edge { transform: translateZ(-.2px); filter: brightness(.7); backface-visibility: visible; }
+.money-piece.dragging .money-model { animation-play-state: paused; }
+.money-piece:focus-visible { outline: 2px solid #ffe789; outline-offset: 5px; }
+@keyframes money-turn { to { transform: rotateY(360deg); } }
+.blessing { position: absolute; z-index: 4; white-space: nowrap; font: bold clamp(16px, 2.5vw, 30px) Georgia, serif; color: #fff3a0; text-shadow: 0 2px 3px #38210b, 0 0 12px #e5c26b; pointer-events: none; animation: blessing-rise 2s ease-out both; }
+@keyframes blessing-rise { 0% { opacity: 0; transform: translate(-50%, -20%); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -170%); } }
+
+.lamp-buttons { position: absolute; inset: 0; }
+.lamp { position: absolute; padding: 0; border: 0; border-radius: 2px; background: transparent; clip-path: polygon(3% 0, 97% 0, 100% 96%, 0 100%); touch-action: manipulation; }
+.lamp.lit { background: linear-gradient(#ffffffa0, #ffffff14 48%, #0002 51%), var(--lamp-color); box-shadow: inset 0 0 0 1px #fff8; }
+.lamp.lit:active { filter: brightness(1.45); }
+.lamp:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+
+.success-dialog { position: fixed; z-index: 70; top: 88px; left: 50%; transform: translateX(-50%); width: min(320px, calc(100vw - 40px)); padding: 24px; border: 3px double #b99741; border-radius: 6px; background: linear-gradient(#fffef6, #f2e6bd); box-shadow: 0 5px 22px #0008, inset 0 1px #fff; text-align: center; }
+.success-dialog h2 { margin: 0 0 20px; color: #7c601d; font-size: 32px; text-shadow: 0 1px #fff; }
+.success-dialog .redeem { margin: 0; min-height: 46px; font-size: 22px; }
+.success-dialog.completion { width: min(560px, calc(100vw - 40px)); }
+.completion-message { margin: 0 0 24px; color: #7c601d; font-size: 22px; line-height: 1.5; }
+
+.card-grid { position: absolute; inset: 0; perspective: 1200px; }
+.prayer-card { position: absolute; left: 50%; top: 50%; width: 14.5%; aspect-ratio: 528 / 724; border: 0; padding: 0; background: transparent; transform: translate(-50%, -50%); opacity: 0; transition: left .7s ease, top .7s ease, opacity .25s ease; }
+.prayer-card:first-child { opacity: 1; }
+.card-turn { display: block; width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transform: rotateY(180deg); transition: transform .65s ease; }
+.card-face { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; backface-visibility: hidden; filter: drop-shadow(0 3px 5px #0008); }
+.card-back { transform: rotateY(180deg); }
+.cards-flipped .card-turn { transform: rotateY(0); }
+.cards-shuffling .prayer-card { opacity: 1; animation: card-shuffle 1.35s ease-in-out both; animation-delay: var(--shuffle-delay); }
+@keyframes card-shuffle {
+  0%, 45%, 100% { transform: translate(-50%, -50%); z-index: var(--shuffle-front); }
+  22% { transform: translate(-50%, -50%) translate(var(--shuffle-x), var(--shuffle-y)) rotate(var(--shuffle-angle)); z-index: var(--shuffle-front); }
+  48% { transform: translate(-50%, -50%); z-index: var(--shuffle-back); }
+  72% { transform: translate(-50%, -50%) translate(calc(var(--shuffle-x) * -.8), calc(var(--shuffle-y) * -1)) rotate(calc(var(--shuffle-angle) * -1)); z-index: var(--shuffle-back); }
+}
+.cards-spread .prayer-card { left: var(--card-x); top: var(--card-y); opacity: 1; }
+.prayer-card:not(:disabled):hover .card-face { filter: brightness(1.08) drop-shadow(0 3px 5px #0008); }
+.prayer-card:focus-visible { outline: 3px solid #ffe789; outline-offset: 4px; }
+.prayer-card.selected { animation: card-pulse .55s ease-in-out 1; }
+.prayer-card.selected .card-face { filter: drop-shadow(0 0 12px #ffe789); }
+.cards-flipped .prayer-card.selected .card-turn { transform: rotateY(180deg); }
+@keyframes card-pulse { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.1); } }
+
+.faith-effects { position: fixed; inset: 0; z-index: 90; overflow: hidden; pointer-events: none; }
+.faith-star { position: absolute; color: #fff4a5; line-height: 1; font-family: Arial, sans-serif; text-shadow: 0 0 3px #fff, 0 0 8px #ffe76a, 0 0 17px #ffbd35; will-change: transform, opacity; }
+
+.holy-cursor { position: fixed; z-index: 1000; width: 38px; height: auto; pointer-events: none; user-select: none; transform: translate(-19px, -22px); }
+.custom-cursor-ready, .custom-cursor-ready * { cursor: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .money-model { animation-duration: 9s; }
+  .prayer-card, .card-turn, .faith-fill { transition-duration: .01s; }
+  .cards-shuffling .prayer-card { animation-duration: .01s; animation-delay: 0s; }
+}

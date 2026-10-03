@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="site-loading.css?v=1">
+  <script src="site-loading.js?v=2"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>СТАТИСТИКА</title>
+  <link rel="icon" href="assets/apps/PMS.PNG">
+  <link rel="stylesheet" href="pms.css?v=2">
+  <script src="pms.js" defer></script>
+</head>
+<body>
+  <main class="pms-screen">
+    <section id="pms-stats" class="pms-stats" aria-label="Показатели организма"></section>
+    <section class="pms-gifs" aria-labelledby="pms-extra-title">
+      <h2 id="pms-extra-title">дополнительные показатели</h2>
+      <img src="assets/PMS/gif/1.gif" alt="Анимация 1">
+      <img src="assets/PMS/gif/2.gif" alt="Анимация 2">
+      <img src="assets/PMS/gif/3.gif" alt="Анимация 3">
+      <img src="assets/PMS/gif/4.gif" alt="Анимация 4">
+    </section>
+    <div class="pms-banner">
+      <img src="assets/PMS/BG.png" alt="У вас задержка 11 дней подряд" width="1920" height="540">
+    </div>
+  </main>
+  <dialog id="pms-advice" class="pms-advice" aria-labelledby="pms-advice-title">
+    <header class="pms-advice-titlebar">
+      <h2 id="pms-advice-title">Рекомендации</h2>
+      <form method="dialog"><button class="pms-advice-x" aria-label="Закрыть рекомендации">×</button></form>
+    </header>
+    <div class="pms-advice-content">
+      <table class="pms-advice-table">
+        <colgroup><col class="pms-advice-image-column"><col></colgroup>
+        <thead><tr><th scope="col">Иллюстрация</th><th scope="col">Что делать</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><img src="assets/PMS/advice/чтение книг.png" alt="Чтение книг" loading="lazy"></td>
+            <td><h3>Чтение книг</h3><p>Постарайтесь уделять чтению хотя бы 15 минут в день. За это время прочитайте хотя бы 2–3 страницы, не отвлекаясь на телефон. После чтения вспомните основные события и попробуйте пересказать их своими словами. Регулярность важнее количества прочитанных книг.</p></td>
+          </tr>
+          <tr>
+            <td><img src="assets/PMS/advice/приседание.png" alt="Приседание" loading="lazy"></td>
+            <td><h3>Приседание</h3><p>Повторяйте комплекс упражнений два раза в день — утром и вечером. Выполняйте движения без спешки, не задерживайте дыхание и делайте короткие перерывы. Если чувствуете учащённый ритм сердца, немедленно прекратите упражнение и отдохните. Начинайте с небольшого количества повторений.</p></td>
+          </tr>
+          <tr>
+            <td><img src="assets/PMS/advice/питание.png" alt="Питание" loading="lazy"></td>
+            <td><h3>Питание</h3><p>Старайтесь употреблять здоровую пищу и питаться регулярно. Мясо птицы — источник белка; дополняйте рацион овощами, крупами и фруктами. Не пропускайте основные приёмы пищи и старайтесь есть без спешки. Обращайте внимание на свежесть продуктов и разнообразие меню.</p></td>
+          </tr>
+          <tr>
+            <td><img src="assets/PMS/advice/сон.png" alt="Сон" loading="lazy"></td>
+            <td><h3>Сон</h3><p>Сон — очень важная часть тренировки, поэтому уделяйте ему особое внимание. Старайтесь ложиться и вставать примерно в одно и то же время. Перед сном отложите телефон, проветрите комнату и дайте себе спокойно отдохнуть. Не заменяйте полноценный отдых ещё одной тренировкой.</p></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <footer class="pms-advice-footer"><form method="dialog"><button class="pms-advice-close">Закрыть</button></form></footer>
+  </dialog>
+</body>
+</html>

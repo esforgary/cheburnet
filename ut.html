@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="site-loading.css?v=1">
+  <script src="site-loading.js?v=2"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>КРУТУП</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: #000; font: 13px Arial, Helvetica, sans-serif; }
+    .topbar { border-bottom: 1px solid #999; background: linear-gradient(#f9f9f9, #dadada); }
+    .topbar-inner { display: flex; align-items: center; gap: 12px; max-width: 1180px; margin: 0 auto; padding: 8px 10px; }
+    .logo { display: inline-flex; align-items: center; gap: 0; margin-right: 6px; text-decoration: none; font: 900 34px Arial Black, Impact, sans-serif; letter-spacing: -2px; }
+    .logo span:first-child { color: #111; text-shadow: 1px 1px #ffe100; }
+    .logo span:last-child { margin-left: 4px; padding: 2px 8px 4px; border: 2px solid #111; border-radius: 6px; background: linear-gradient(#fff45c, #f0c400); color: #111; text-shadow: 1px 1px #fff7a8; }
+    #search-form { display: flex; flex: 1; gap: 6px; width: 100%; }
+    #search-input { flex: 1; min-width: 0; }
+    .tabs { border-bottom: 1px solid #b5b5b5; background: #ececec; box-shadow: inset 0 1px #fff; }
+    .tabs-inner { max-width: 1180px; margin: 0 auto; padding: 6px 10px; }
+    .tabs a { margin-right: 18px; color: #0645ad; font-weight: bold; text-decoration: none; }
+    .tabs a:first-child { color: #c00; }
+    main { max-width: 1180px; margin: 0 auto; padding: 14px 10px 34px; }
+    .layout { display: grid; grid-template-columns: 178px minmax(0, 1fr); gap: 16px; align-items: start; }
+    .sidebar { border: 1px solid #bbb; background: #f7f7f7; }
+    .side-title { padding: 7px 9px; border-bottom: 1px solid #bbb; background: linear-gradient(#fff, #ddd); font-weight: bold; color: #333; }
+    .sidebar a { display: block; padding: 7px 9px; border-bottom: 1px solid #e1e1e1; color: #0645ad; text-decoration: none; }
+    .sidebar a:nth-child(odd) { background: #fff; }
+    .feature { margin-bottom: 14px; padding: 10px; border: 1px solid #d4a333; background: linear-gradient(#fff8d9, #ffe8a0); }
+    .feature h1 { margin: 0 0 4px; color: #c00; font-size: 20px; }
+    .feature p { margin: 0; color: #555; }
+    .video-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; margin: 0 0 24px; }
+    .video-list > article { min-width: 0; padding: 7px; border: 1px solid #cfcfcf; background: #fff; box-shadow: 2px 2px 0 #e5e5e5; }
+    .video-list > article:nth-child(4n + 2) { background: #f8fbff; }
+    .video-list > article:nth-child(4n + 3) { background: #fffaf2; }
+    .thumb-wrap { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border: 1px solid #999; background: #111; }
+    .video-thumbnail { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .duration { position: absolute; right: 4px; bottom: 4px; padding: 1px 4px; background: #000c; color: #fff; font-weight: bold; font-size: 12px; }
+    .video-title { margin: 7px 0 4px; color: #0645ad; font-size: 19px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .video-meta { margin: 0; color: #666; font-size: 12px; }
+    .video-meta b { color: #c00; }
+    #no-results { padding: 18px; border: 1px solid #ccc; background: #f7f7f7; }
+    .load-more-area { margin: 38px 0 32px; text-align: center; }
+    #load-more { font-size: 16px; }
+    #loading { display: block; max-width: min(300px, 100%); height: auto; margin: 24px auto 0; }
+    #loading[hidden] { display: none; }
+    @media (max-width: 760px) {
+      .topbar-inner { flex-wrap: wrap; }
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .video-list { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script src="ut-videos.js" defer></script>
+  <script src="ut.js?v=2010" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="index.html"><span>UT</span><span>Tube</span></a>
+      <form id="search-form" role="search">
+        <input id="search-input" name="q" type="search" placeholder="Поиск" aria-label="Поиск видео" autocomplete="off">
+        <button type="submit">Найти</button>
+        <button type="reset">Сбросить</button>
+      </form>
+    </div>
+  </header>
+  <nav class="tabs" aria-label="Разделы">
+    <div class="tabs-inner">
+      <a href="index.html">Главная</a>
+      <a href="#">Популярное</a>
+      <a href="#">Каналы</a>
+      <a href="#">Музыка</a>
+      <a href="#">Игры</a>
+    </div>
+  </nav>
+  <main>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="side-title">Категории</div>
+        <a href="#">Сегодня смотрят</a>
+        <a href="#">Топ недели</a>
+        <a href="#">Смешное</a>
+        <a href="#">Новые треки</a>
+        <a href="#">Архив 2010</a>
+      </aside>
+      <section>
+        <div class="feature">
+          <h1>UT рекомендует</h1>
+          <p>Свежие видео из папки UT-videos. Ролики идут по 2 в ряд, как просили.</p>
+        </div>
+        <div id="video-list" class="video-list" aria-label="Видео"></div>
+        <p id="no-results" role="status" hidden>Ничего не найдено.</p>
+        <div class="load-more-area">
+          <button id="load-more" type="button" onclick="this.hidden=true;document.getElementById('loading').hidden=false;document.getElementById('loading').scrollIntoView({block:'nearest'})" hidden>показать еще</button>
+          <div role="status">
+            <img id="loading" src="assets/UT-videos/loading.gif" alt="Загрузка" width="220" height="220" hidden>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

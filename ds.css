@@ -1,0 +1,78 @@
+[hidden] { display: none !important; }
+
+#ds-page {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #3e3e3e;
+}
+
+.ds-scene {
+  position: relative;
+  width: min(100vw, 177.777778vh);
+  width: min(100vw, 177.777778dvh);
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+}
+
+.ds-background, .ds-overlay { display: block; width: 100%; height: 100%; user-select: none; }
+.ds-background { position: relative; z-index: 0; }
+.ds-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.ds-overlay { pointer-events: none; }
+
+.ds-post {
+  position: absolute;
+  left: 28.54%;
+  top: 3.52%;
+  width: 31.93%;
+  height: auto;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ds-hotspot {
+  position: absolute;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.ds-hotspot:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+
+/* Координаты кнопок на исходных изображениях размером 1920 × 1080. */
+.ds-channel-russia { left: 0; top: 0; width: 26.72%; height: 11.76%; z-index: 1; }
+.ds-accept-first { left: 46.51%; top: 60.83%; width: 5.83%; height: 13.15%; border-radius: 50%; }
+.ds-accept-second { left: 54.9%; top: 60.83%; width: 4.69%; height: 13.15%; border-radius: 50%; }
+.ds-hang-up { left: 87.92%; top: 69.91%; width: 3.96%; height: 7.04%; border-radius: 12%; }
+
+.ds-timer {
+  position: absolute;
+  left: 77.71%;
+  top: 63.7%;
+  width: 14.17%;
+  color: #fff;
+  text-align: center;
+  font: 400 32px / 1.25 Arial, Helvetica, sans-serif;
+  font-size: 1.666667cqw;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.ds-enable-sound {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 10px 16px;
+  border: 1px solid #ffffff55;
+  border-radius: 8px;
+  background: #202124;
+  color: white;
+  cursor: pointer;
+}

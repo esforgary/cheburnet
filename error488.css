@@ -1,0 +1,47 @@
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #fff;
+  color: #222;
+  font: 16px Arial, Helvetica, sans-serif;
+}
+
+.error-page {
+  box-sizing: border-box;
+  width: min(680px, calc(100% - 48px));
+  margin: 72px auto;
+}
+
+h1 {
+  margin: 0 0 18px;
+  color: #5f6368;
+  font-size: 112px;
+  font-weight: 400;
+  line-height: .9;
+}
+
+h2 {
+  margin: 0 0 14px;
+  color: #202124;
+  font-size: 26px;
+  font-weight: 400;
+}
+
+p {
+  margin: 0 0 10px;
+  color: #5f6368;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.hint {
+  margin-top: 24px;
+}
+
+.code {
+  margin-top: 28px;
+  color: #777;
+  font-size: 12px;
+  text-transform: uppercase;
+}

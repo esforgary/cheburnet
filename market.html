@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="site-loading.css?v=1">
+  <script src="site-loading.js?v=2"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>МАГАЗИН</title>
+  <link rel="stylesheet" href="market.css">
+  <script src="market-products.js" defer></script>
+  <script src="market.js" defer></script>
+</head>
+<body>
+  <main class="market">
+    <header class="market-topbar">
+      <a class="market-brand" href="index.html" aria-label="На главную">
+        <img src="assets/apps/MARKET.png" alt="" width="64" height="64">
+        <strong>ПОКУПКИ.com</strong>
+      </a>
+      <form id="search-form" role="search">
+        <input id="search-input" type="search" placeholder="Поиск товаров" aria-label="Поиск товаров">
+        <button type="submit">Найти</button>
+        <button type="reset">Сбросить</button>
+      </form>
+    </header>
+
+    <section class="promotion" aria-labelledby="promotion-heading">
+      <div class="promotion-copy">
+        <h1 id="promotion-heading">УСПЕЙ КУПИТЬ</h1>
+        <h2 id="promotion-title"></h2>
+        <p id="promotion-description"></p>
+        <p id="promotion-price" class="price"></p>
+        <button id="promotion-open" class="primary-button" type="button">Посмотреть товар</button>
+      </div>
+      <button id="promotion-picture" class="promotion-picture" type="button" aria-label="Открыть товар из баннера">
+        <img id="promotion-image" alt="">
+      </button>
+    </section>
+
+    <header class="catalog-heading">
+      <h2>Все товары</h2>
+      <span id="product-count" role="status"></span>
+    </header>
+    <div id="product-grid" class="product-grid"></div>
+    <p id="no-results" hidden>Ничего не найдено. Попробуйте другое название.</p>
+  </main>
+
+  <dialog id="product-dialog" aria-labelledby="product-title">
+    <button id="close-product" class="close-product" type="button" aria-label="Закрыть карточку">×</button>
+    <div class="product-details">
+      <img id="product-image" class="detail-image" alt="">
+      <div class="detail-copy">
+        <p class="detail-label">MARKET / КАРТОЧКА ТОВАРА</p>
+        <h2 id="product-title"></h2>
+        <p id="product-description"></p>
+        <p id="product-price" class="price"></p>
+        <button id="order-button" class="primary-button" type="button">Заказать</button>
+        <p id="order-status" role="status"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="map-dialog" aria-labelledby="map-title">
+    <button id="close-map" class="close-product" type="button" aria-label="Закрыть карту">×</button>
+    <h2 id="map-title">Выберите место доставки</h2>
+    <p class="map-help">Нажмите на карту, чтобы поставить крестик.</p>
+    <div id="map-stage" class="map-stage">
+      <img class="map-image" src="assets/MARKET/MAP.png" alt="Карта выбора места доставки">
+      <div id="map-place" class="map-place" role="img" aria-label="Выбранное место" hidden>
+        <img src="assets/MARKET/place.png" alt="">
+      </div>
+      <img id="map-cross" class="map-cross" src="assets/MARKET/cross.png" alt="Выбранная точка" hidden>
+    </div>
+    <div id="map-actions" class="map-actions" hidden>
+      <button id="confirm-place" class="primary-button" type="button">Подтвердить</button>
+      <button id="cancel-place" type="button">Отмена</button>
+    </div>
+  </dialog>
+</body>
+</html>

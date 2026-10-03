@@ -1,0 +1,47 @@
+html.site-loading-initial::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  background: #fff;
+}
+html.site-loading-initial::after,
+#site-loading .site-loading-spinner {
+  box-sizing: border-box;
+  width: 80px;
+  height: 80px;
+  border: 6px solid #dadce0;
+  border-right-color: #5f6368;
+  border-radius: 50%;
+  animation: site-loading-spin .75s linear infinite;
+}
+html.site-loading-initial::after {
+  content: '';
+  position: fixed;
+  top: calc(50% - 40px);
+  left: calc(50% - 40px);
+  z-index: 2147483647;
+}
+#site-loading {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #fff;
+  outline: none;
+  cursor: wait;
+}
+#site-loading[open] { display: grid; place-items: center; }
+#site-loading:not([open]) { display: none; }
+#site-loading::backdrop { background: #fff; }
+html.site-is-loading body :not(#site-loading):not(#site-loading *) {
+  animation-play-state: paused !important;
+}
+@keyframes site-loading-spin { to { transform: rotate(360deg); } }

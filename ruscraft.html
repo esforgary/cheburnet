@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="site-loading.css?v=1">
+  <script src="site-loading.js?v=2"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>RUSCRAFT</title>
+  <link rel="stylesheet" href="ruscraft.css">
+  <script src="ruscraft.js" defer></script>
+</head>
+<body>
+  <main class="game-stage" aria-label="Главное меню RUSCRAFT">
+    <img class="game-background" src="assets/games/ruscraft/BG.png" alt="" width="1920" height="1080" draggable="false">
+    <p class="menu-splash" aria-live="polite">
+      <span id="splash-before">ZOV ZOV ZOV!!!</span>
+      <span id="splash-after" hidden>на <span class="splash-white">С</span><span class="splash-blue">В</span><span class="splash-red">О</span></span>
+    </p>
+    <button id="launch-slot" class="menu-hotspot menu-play" type="button" aria-label="Играть"></button>
+    <a class="menu-hotspot menu-cancel" href="games.html" aria-label="Отменить"></a>
+  </main>
+
+  <dialog id="slot-dialog" aria-labelledby="slot-title">
+    <div class="slot-shell">
+      <header class="slot-header">
+        <div>
+          <p class="slot-brand">RUSCRAFT</p>
+          <h1 id="slot-title">Сундук удачи</h1>
+        </div>
+        <button id="close-slot" class="close-button" type="button" aria-label="Закрыть сундук">×</button>
+      </header>
+
+      <div class="slot-meta">
+        <p class="balance"><span>Баланс</span><strong id="balance-value" data-negative="false">1488 ₽</strong></p>
+        <p class="spin-price"><span>Ставка</span><strong>500 ₽</strong></p>
+        <span class="reel-count">5 барабанов</span>
+      </div>
+
+      <div class="reels" aria-label="Барабаны сундука">
+        <div class="reel" aria-hidden="true"><div class="reel-strip"></div></div>
+        <div class="reel" aria-hidden="true"><div class="reel-strip"></div></div>
+        <div class="reel" aria-hidden="true"><div class="reel-strip"></div></div>
+        <div class="reel" aria-hidden="true"><div class="reel-strip"></div></div>
+        <div class="reel" aria-hidden="true"><div class="reel-strip"></div></div>
+      </div>
+
+      <p id="spin-status" class="spin-status" role="status">Нажми «Крутить», чтобы начать.</p>
+
+      <footer class="slot-footer">
+        <p class="spin-counter">Вращений <strong id="spin-count">0</strong></p>
+        <button id="spin-button" class="spin-button" type="button">Крутить</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog id="reward-dialog" aria-label="Награда">
+    <div class="reward-shell">
+      <img class="reward-image" src="assets/games/ruscraft/reward.png" alt="Твоя награда" width="961" height="736">
+      <button id="close-reward" class="close-button reward-close" type="button" aria-label="Закрыть награду">×</button>
+    </div>
+  </dialog>
+</body>
+</html>

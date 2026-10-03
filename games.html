@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="site-loading.css?v=1">
+  <script src="site-loading.js?v=2"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>ИГРЫ</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #cbd7fa url("assets/games/BG.png") center / cover no-repeat fixed;
+      color: #171723;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .back { position: fixed; top: 16px; left: 16px; z-index: 1; }
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-content: center;
+      gap: clamp(12px, 2vw, 36px);
+      width: min(48vw, 920px);
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: 64px 0;
+    }
+    .game { min-width: 0; margin: 0; text-align: center; }
+    .game a { display: block; color: inherit; text-decoration: none; }
+    .game button { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+    .game a:focus-visible, .game button:focus-visible { outline: 3px solid #171723; outline-offset: 4px; }
+    .game img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; margin: 0 auto; }
+    .game figcaption, .game-label { display: block; margin-top: 8px; font-size: clamp(12px, 1.5vw, 28px); font-weight: 700; text-shadow: 0 1px 4px #ffffffb3; }
+    .batla-player {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      width: 100%;
+      height: 100%;
+      background: #000;
+      cursor: none;
+      outline: none;
+    }
+    .batla-player[hidden] { display: none; }
+    .batla-player::backdrop { background: #000; }
+    .batla-player video { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+    .batla-controllers { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; }
+    .batla-error { position: fixed; bottom: 16px; left: 16px; right: 16px; text-align: center; }
+    @media (max-aspect-ratio: 4 / 3) {
+      .games-grid { width: min(80vw, 920px); }
+    }
+  </style>
+</head>
+<body>
+  <button class="back" type="button" onclick="location.href = 'index.html'">Назад</button>
+  <main class="games-grid" aria-label="Игры">
+    <figure class="game">
+      <a href="ruscraft.html" aria-label="Открыть Minecraft"><img src="assets/games/Minecraft.png" alt="" width="3464" height="3464"></a>
+      <figcaption><a href="ruscraft.html">Minecraft</a></figcaption>
+    </figure>
+    <figure class="game">
+      <button id="launch-batla" type="button" aria-label="Запустить BATLA на всё окно">
+        <img src="assets/games/BATLA.png" alt="" width="3464" height="3464">
+        <span class="game-label">BATLA</span>
+      </button>
+    </figure>
+    <figure class="game">
+      <a href="freemoney.html" aria-label="Открыть FREEMONEY"><img src="assets/games/FREEMONEY.png" alt="" width="3464" height="3464"></a>
+      <figcaption><a href="freemoney.html">FREEMONEY</a></figcaption>
+    </figure>
+  </main>
+  <p id="batla-error" class="batla-error" role="alert" hidden></p>
+  <div id="batla-player" class="batla-player" role="dialog" aria-modal="true" aria-label="BATLA. Выход — Escape" tabindex="-1" hidden>
+    <video id="batla-video" src="assets/games/BATLA_GAMEPLAY.mp4" preload="none" playsinline disablepictureinpicture disableremoteplayback></video>
+    <img class="batla-controllers" src="assets/games/BATLA_CONTROLERS.png" alt="" width="1920" height="1080" draggable="false">
+  </div>
+  <script>
+    (() => {
+      const launch = document.getElementById('launch-batla');
+      const player = document.getElementById('batla-player');
+      const video = document.getElementById('batla-video');
+      const error = document.getElementById('batla-error');
+      const grid = document.querySelector('.games-grid');
+      const back = document.querySelector('.back');
+
+      function closePlayer() {
+        if (player.hidden) return;
+        video.pause();
+        player.hidden = true;
+        grid.inert = false;
+        back.inert = false;
+        launch.focus({ preventScroll: true });
+      }
+
+      function showPlaybackError() {
+        if (player.hidden) return;
+        closePlayer();
+        error.textContent = 'Не удалось запустить видео BATLA. Попробуйте открыть его ещё раз.';
+        error.hidden = false;
+      }
+
+      launch.addEventListener('click', () => {
+        if (!player.hidden) return;
+        error.hidden = true;
+        player.hidden = false;
+        grid.inert = true;
+        back.inert = true;
+        player.focus({ preventScroll: true });
+        video.currentTime = 0;
+        video.play().then(() => {
+          if (player.hidden) video.pause();
+        }).catch(showPlaybackError);
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !player.hidden) {
+          event.preventDefault();
+          closePlayer();
+        }
+      });
+      player.addEventListener('contextmenu', (event) => event.preventDefault());
+      video.addEventListener('ended', closePlayer);
+      video.addEventListener('error', showPlaybackError);
+      window.addEventListener('pagehide', closePlayer);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="site-loading.css?v=1">
+  <script src="site-loading.js?v=2"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>РОДИТЕЛЬСКИЙ КОНТРОЛЬ</title>
+  <link rel="icon" href="assets/apps/PC.png">
+  <link rel="stylesheet" href="pc.css?v=3">
+  <script src="pc.js?v=3" defer></script>
+</head>
+<body>
+  <main id="pc-map" aria-label="Родительский контроль">
+    <img class="pc-background" src="assets/PARENTS_CONTROL/BG.gif" alt="Схема камер" width="640" height="352" draggable="false">
+    <button id="pc-papa" class="pc-camera pc-papa" type="button" aria-label="Открыть камеру папы" data-parent="papa">
+      <img src="assets/PARENTS_CONTROL/papa.png" alt="CAM папа" width="54" height="35" draggable="false">
+    </button>
+    <button id="pc-mama" class="pc-camera pc-mama" type="button" aria-label="Открыть камеру мамы" data-parent="mama">
+      <img src="assets/PARENTS_CONTROL/mama.png" alt="CAM мама" width="54" height="35" draggable="false">
+    </button>
+    <p id="pc-error" role="alert" hidden>Не удалось запустить видео. Попробуйте открыть камеру ещё раз.</p>
+  </main>
+  <div id="pc-player" role="dialog" aria-modal="true" aria-label="Камера. Выход — Escape" tabindex="-1" hidden>
+    <video id="pc-video" preload="none" playsinline disablepictureinpicture disableremoteplayback></video>
+    <div id="pc-no-signal" role="alertdialog" aria-modal="true" aria-labelledby="pc-no-signal-title" hidden>
+      <div class="pc-signal-window">
+        <h2 id="pc-no-signal-title">NO SIGNAL</h2>
+        <button id="pc-return" type="button">Вернуться к камерам</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

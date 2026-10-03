@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="site-loading.css?v=1">
+  <script src="site-loading.js?v=2"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Новая вкладка</title>
+  <link rel="stylesheet" href="ds.css">
+  <script src="ds.js?v=2" defer></script>
+  <link rel="stylesheet" href="tt.css">
+  <script src="tt.js?v=3" defer></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: #fff; color: #202124; font-family: Arial, Helvetica, sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    a:focus-visible, button:focus-visible { outline: 2px solid #4285f4; outline-offset: 5px; }
+
+    main { display: flex; flex-direction: column; align-items: center; padding: calc(80px + clamp(45px, 8.5vh, 100px)) 24px 64px; }
+    .logo { position: relative; width: min(480px, 100%); aspect-ratio: 1240 / 320; overflow: hidden; margin: 0 0 34px; }
+    /* Кадрируем пустые поля исходной картинки только при отображении. */
+    .logo img { position: absolute; width: 154.84%; max-width: none; height: auto; left: -27.74%; top: -118.75%; }
+
+    .search { display: flex; align-items: center; width: min(932px, 100%); height: 70px; padding: 0 12px 0 22px; border: 1px solid #dfe1e5; border-radius: 40px; background: #fff; box-shadow: 0 2px 8px #20212414; }
+    .search:hover, .search:focus-within { border-color: transparent; box-shadow: 0 2px 10px #20212426; }
+    .search-submit { display: grid; place-items: center; flex-shrink: 0; width: 28px; height: 36px; padding: 0; border: 0; color: #5f6368; background: transparent; cursor: pointer; }
+    .search-submit svg { width: 23px; height: 23px; }
+    .search input { flex: 1; width: 100%; min-width: 0; height: 100%; padding: 0 20px; border: 0; outline: 0; background: transparent; color: #202124; font-size: 20px; }
+    .search input::placeholder { color: #80868b; opacity: 1; }
+    .search-tools { display: flex; flex-shrink: 0; align-items: center; gap: 24px; }
+    .search-tools > svg { width: 23px; height: 23px; }
+    .ai-mode { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; margin-left: 4px; padding: 0 16px; border-radius: 28px; background: #f1f3f4; font-size: 14px; white-space: nowrap; }
+    .ai-mode:hover { background: #e8eaed; }
+    .ai-mode svg { width: 20px; height: 20px; }
+
+    .shortcuts { display: grid; grid-template-columns: repeat(10, 80px); gap: 12px; max-width: 100%; margin: 38px 0 0; padding: 0; list-style: none; }
+    .shortcut img { display: block; width: 80px; height: 80px; object-fit: contain; }
+    .shortcut a { display: block; }
+    .shortcut button { display: block; padding: 0; border: 0; background: transparent; cursor: pointer; }
+
+    @media (max-width: 960px) {
+      .shortcuts { grid-template-columns: repeat(5, 80px); }
+    }
+    @media (max-width: 600px) {
+      main { padding: 128px 16px 40px; }
+      .logo { width: min(340px, 100%); margin-bottom: 30px; }
+      .search { height: 58px; padding-left: 16px; }
+      .search input { padding: 0 12px; font-size: 16px; }
+      .search-tools { gap: 14px; }
+      .search-tools > svg { width: 20px; height: 20px; }
+      .ai-mode { display: none; }
+      .shortcuts { grid-template-columns: repeat(5, minmax(0, 64px)); width: min(352px, 100%); gap: 12px 8px; margin-top: 28px; }
+      .shortcut img { width: 100%; height: auto; aspect-ratio: 1; }
+    }
+  </style>
+</head>
+<body>
+  <main id="home-page" data-loading-page>
+    <h1 class="logo"><img src="assets/search.png" alt="Макс Поиск" width="1920" height="1080"></h1>
+
+    <form class="search" role="search" action="https://www.google.com/search" method="get">
+      <button class="search-submit" type="submit" aria-label="Найти">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      </button>
+      <input type="text" name="q" placeholder="умный поиск" aria-label="умный поиск" autocomplete="off" required>
+      <div class="search-tools">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h2l1-2h2l1 2h2M7 5H5a2 2 0 0 0-2 2v3m0 5v2a2 2 0 0 0 2 2h3m9-14h2a2 2 0 0 1 2 2v3m0 5v2a2 2 0 0 1-2 2h-3"/><circle cx="12" cy="12" r="3"/></svg>
+        <a class="ai-mode" href="https://www.google.com/search?udm=50">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5a7 7 0 1 0 3 10l4 5M18 2l1.2 3.8L23 7l-3.8 1.2L18 12l-1.2-3.8L13 7l3.8-1.2Z"/></svg>
+          Режим ИИ
+        </a>
+      </div>
+    </form>
+
+    <!-- Остальные закладки пока остаются визуальными. -->
+    <ul class="shortcuts" aria-label="Закладки">
+      <li class="shortcut"><a id="ds-shortcut" href="#ds" aria-label="Открыть DS"><img src="assets/apps/DS.png" alt="DS" width="80" height="80"></a></li>
+      <li class="shortcut"><button id="launch-tt" type="button" aria-label="Открыть TT на всё окно"><img src="assets/apps/TT.png" alt="TT" width="80" height="80"></button></li>
+      <li class="shortcut"><a href="ut.html" aria-label="Открыть UT"><img src="assets/apps/UT.png" alt="UT" width="80" height="80"></a></li>
+      <li class="shortcut"><a href="games.html" aria-label="Открыть games"><img src="assets/apps/games.png" alt="games" width="80" height="80"></a></li>
+      <li class="shortcut"><a href="market.html" aria-label="Открыть MARKET"><img src="assets/apps/MARKET.png" alt="MARKET" width="80" height="80"></a></li>
+      <li class="shortcut"><a href="gpt.html" aria-label="Открыть GPT"><img src="assets/apps/GPT.PNG" alt="GPT" width="80" height="80"></a></li>
+      <li class="shortcut"><a href="holly.html" aria-label="Открыть HOLLY"><img src="assets/apps/HOLLY.PNG" alt="HOLLY" width="80" height="80"></a></li>
+      <li class="shortcut"><a href="anus.html" aria-label="Открыть ANUS"><img src="assets/apps/ANUS.png" alt="ANUS" width="80" height="80"></a></li>
+      <li class="shortcut"><a href="pc.html" aria-label="Открыть родительский контроль"><img src="assets/apps/PC.png" alt="PC" width="60" height="60"></a></li>
+      <li class="shortcut"><a href="pms.html" aria-label="Открыть PMS"><img src="assets/apps/PMS.PNG" alt="PMS" width="60" height="60"></a></li>
+    </ul>
+  </main>
+
+  <section id="ds-page" aria-label="DS" data-loading-page hidden>
+    <div class="ds-scene">
+      <img class="ds-background" src="assets/DS/DS.png" alt="Фон DS" width="1920" height="1080" draggable="false">
+      <button id="ds-channel-russia" class="ds-hotspot ds-channel-russia" type="button" aria-label="Открыть пост канала МИР РОССИИ" aria-controls="ds-post"></button>
+      <img id="ds-post" class="ds-post" src="assets/DS/post.png" alt="Пост канала МИР РОССИИ" draggable="false" hidden>
+
+      <div id="incoming-call" class="ds-layer" role="dialog" aria-label="Входящий звонок" hidden>
+        <img class="ds-overlay" src="assets/DS/DS-call.png" alt="Входящий звонок" width="1920" height="1080" draggable="false">
+        <button class="ds-hotspot ds-accept-first" type="button" aria-label="Принять вызов — левая зелёная кнопка"></button>
+        <button class="ds-hotspot ds-accept-second" type="button" aria-label="Принять вызов — правая зелёная кнопка"></button>
+      </div>
+
+      <div id="active-call" class="ds-layer" role="dialog" aria-label="Разговор" hidden>
+        <img class="ds-overlay" src="assets/DS/DS-talk.png" alt="Разговор" width="1920" height="1080" draggable="false">
+        <output id="call-timer" class="ds-timer" aria-label="Длительность звонка" role="timer">00:00</output>
+        <button id="hang-up" class="ds-hotspot ds-hang-up" type="button" aria-label="Завершить звонок"></button>
+      </div>
+    </div>
+    <button id="enable-call-sound" class="ds-enable-sound" type="button" hidden>Включить звук звонка</button>
+    <audio id="ringtone" src="assets/DS/song.mp3" preload="auto" loop></audio>
+    <audio id="disconnect-sound" src="assets/DS/disconnect.mp3" preload="auto"></audio>
+  </section>
+  <p id="tt-error" class="tt-error" role="alert" hidden></p>
+  <div id="tt-player" class="tt-player" role="dialog" aria-modal="true" aria-label="TT. Выход — Escape" tabindex="-1" hidden>
+    <div class="tt-frame">
+      <video id="tt-video" src="assets/tt.mp4" preload="none" playsinline disablepictureinpicture disableremoteplayback></video>
+      <div class="tt-notch" aria-hidden="true"></div>
+    </div>
+    <div id="tt-limit" class="tt-limit" role="alertdialog" aria-modal="true" aria-labelledby="tt-limit-title" aria-describedby="tt-limit-message" hidden>
+      <div class="tt-limit-window">
+        <h2 id="tt-limit-title">СМЕХТОК</h2>
+        <p id="tt-limit-message">ваш лимит просмотра СМЕХТОК исчерпан. приходите завтра. хорошего дня.</p>
+        <button id="tt-limit-close" type="button">ОК</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

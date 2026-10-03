@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="site-loading.css?v=1">
+  <script src="site-loading.js?v=2"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>FREEMONEY</title>
+  <link rel="stylesheet" href="freemoney.css">
+  <script src="freemoney-state.js" defer></script>
+  <script src="freemoney.js" defer></script>
+</head>
+<body>
+  <a class="back" href="games.html">Назад</a>
+
+  <main class="money-stage" aria-label="FREEMONEY">
+    <img class="money-background" src="assets/games/FREEMONEY/BG.png" alt="" width="1920" height="1080" draggable="false">
+    <svg class="ad-text-blink" viewBox="0 0 1920 1080" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id="red-ad-text-bands">
+          <rect x="217" y="417" width="240" height="59"></rect>
+          <rect x="218" y="582" width="203" height="76"></rect>
+        </clipPath>
+        <clipPath id="green-ad-text-bands">
+          <rect x="237" y="699" width="180" height="55"></rect>
+          <rect x="217" y="870" width="242" height="73"></rect>
+        </clipPath>
+        <filter id="red-ad-text" filterUnits="userSpaceOnUse" x="213" y="407" width="252" height="258" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.5 -1 -1 0 -.2" result="letters"></feColorMatrix>
+          <feFlood class="ad-text-color ad-text-color-red" result="color"></feFlood>
+          <feComposite in="color" in2="letters" operator="in"></feComposite>
+        </filter>
+        <filter id="green-ad-text" filterUnits="userSpaceOnUse" x="215" y="694" width="250" height="254" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -1 1.5 -1 0 -.2" result="letters"></feColorMatrix>
+          <feFlood class="ad-text-color ad-text-color-green" result="color"></feFlood>
+          <feComposite in="color" in2="letters" operator="in"></feComposite>
+        </filter>
+      </defs>
+      <image href="assets/games/FREEMONEY/BG.png" width="1920" height="1080" clip-path="url(#red-ad-text-bands)" filter="url(#red-ad-text)"></image>
+      <image href="assets/games/FREEMONEY/BG.png" width="1920" height="1080" clip-path="url(#green-ad-text-bands)" filter="url(#green-ad-text)"></image>
+    </svg>
+
+    <output id="balance" aria-label="Баланс">0 $</output>
+
+    <button id="coin-button" type="button" aria-label="Нажать на монету">
+      <img src="assets/games/FREEMONEY/Coin.png" alt="" width="720" height="718" draggable="false">
+    </button>
+    <div id="particles" aria-hidden="true"></div>
+
+    <div class="amount-controls">
+      <button id="amount-increase" type="button" aria-label="Увеличить сумму за нажатие">+</button>
+      <input id="amount" type="text" inputmode="numeric" value="1" autocomplete="off" aria-label="Сумма за нажатие">
+      <button id="amount-decrease" type="button" aria-label="Уменьшить сумму за нажатие">−</button>
+    </div>
+
+    <a id="cashout" href="error488.html">ВЫКУП</a>
+    <button id="info-button" type="button" aria-label="Системные требования">i</button>
+  </main>
+
+  <dialog id="requirements-dialog" aria-labelledby="requirements-title">
+    <h2 id="requirements-title">системные требования</h2>
+    <div class="requirements-list">
+      <p>Intel Core i11 12500KF</p>
+      <p>GEFORCE RTX 8000</p>
+      <p>512 RAM DDR16</p>
+      <p>64TB ROM</p>
+    </div>
+    <button id="close-requirements" type="button">Закрыть</button>
+  </dialog>
+</body>
+</html>

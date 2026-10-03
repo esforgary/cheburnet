@@ -1,0 +1,20 @@
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #000; }
+[hidden] { display: none !important; }
+#pc-map { position: fixed; inset: 0; }
+.pc-background { display: block; width: 100%; height: 100%; object-fit: fill; }
+.pc-camera { position: absolute; padding: 0; border: 0; background: #50504b; cursor: pointer; }
+.pc-camera img { display: block; width: 100%; height: 100%; }
+/* Координаты CAM 5 и CAM 6 в исходном кадре 640 × 352. */
+.pc-papa { left: 64.6875%; top: 58.2386%; width: 4.84375%; height: 5.6818%; }
+.pc-mama { left: 90.46875%; top: 76.4205%; width: 4.84375%; height: 5.6818%; }
+.pc-camera:hover { filter: brightness(1.25); }
+.pc-camera:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+#pc-player { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; width: 100%; height: 100vh; height: 100dvh; padding: 12px 12px max(48px, env(safe-area-inset-bottom)); overflow: hidden; background: #000; cursor: none; outline: none; }
+#pc-video { display: block; min-width: 0; min-height: 0; width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; pointer-events: none; }
+#pc-player.pc-disconnected { cursor: auto; }
+#pc-no-signal { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; background: #0009; }
+.pc-signal-window { width: min(420px, 100%); padding: 32px 20px 24px; border: 3px ridge #ccc; background: #151515; color: #fff; box-shadow: 6px 6px 0 #0008; text-align: center; }
+.pc-signal-window h2 { margin: 0 0 28px; font: bold clamp(28px, 5vw, 46px) monospace; letter-spacing: 3px; }
+.pc-signal-window button { padding: 9px 18px; border: 2px outset #fff; background: linear-gradient(#fff, #ccc); color: #111; font: 14px Tahoma, sans-serif; cursor: pointer; }
+#pc-error { position: absolute; left: 16px; right: 16px; top: 16px; margin: 0; padding: 10px; background: #000; color: #fff; text-align: center; font: 16px Arial, sans-serif; }

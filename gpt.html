@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="site-loading.css?v=1">
+  <script src="site-loading.js?v=2"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>НЕЙРОПОМОШНИК</title>
+  <link rel="stylesheet" href="gpt.css">
+  <script src="gpt.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html">← Назад</a>
+    <img src="assets/apps/GPT.PNG" alt="" width="54" height="54">
+    <div><h1>НЕЙРОРОБОТ</h1><p>умный помощник онлайн</p></div>
+  </header>
+  <main class="chat-shell">
+    <div class="chat-title">Чат с нейророботом <span>● в сети</span></div>
+    <section id="messages" class="messages" aria-live="polite">
+      <div class="message bot"><b>Нейроробот:</b> Здравствуйте! Напишите ваш запрос.</div>
+    </section>
+    <div id="retry-area" class="retry-area" hidden>
+      <button id="retry-button" type="button">пнрнзадать "спросить?"</button>
+    </div>
+    <form id="chat-form" class="chat-form">
+      <label for="chat-input">Ваш вопрос:</label>
+      <textarea id="chat-input" rows="3" required></textarea>
+      <button id="send-button" type="submit">Отправить</button>
+    </form>
+  </main>
+</body>
+</html>

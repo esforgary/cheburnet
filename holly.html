@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="site-loading.css?v=1">
+  <script src="site-loading.js?v=2"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ОНЛАЙН-ХРАМ</title>
+  <link rel="stylesheet" href="holly.css?v=6">
+  <script src="holly.js?v=4" defer></script>
+</head>
+<body>
+  <a class="back" href="index.html">← Назад</a>
+  <main>
+    <section class="faith-panel" aria-labelledby="faith-title">
+      <h1 id="faith-title">ваша вера в господа сегодня:</h1>
+      <div class="faith-progress" role="progressbar" aria-labelledby="faith-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="faith-fill"></div>
+        <span class="faith-value">0%</span>
+      </div>
+      <button class="redeem" type="button">искупиться</button>
+    </section>
+  </main>
+  <div class="clouds" aria-hidden="true">
+    <img class="cloud cloud-one" src="assets/HOLLY/sky/1.png" alt="" width="1200" height="608" draggable="false">
+    <img class="cloud cloud-two" src="assets/HOLLY/sky/2.png" alt="" width="1920" height="911" draggable="false">
+    <img class="cloud cloud-four" src="assets/HOLLY/sky/4.png" alt="" width="2500" height="2500" draggable="false">
+    <img class="cloud cloud-five" src="assets/HOLLY/sky/5.png" alt="" width="1536" height="1024" draggable="false">
+    <img class="cloud cloud-three" src="assets/HOLLY/sky/3.png" alt="" width="5000" height="2219" draggable="false">
+  </div>
+  <section id="activity-modal" class="activity-modal" role="dialog" aria-modal="true" aria-label="Испытания веры" hidden>
+    <button id="close-activity" class="close-activity" type="button" aria-label="Закрыть">×</button>
+    <div id="journey-scenes" class="journey-scenes">
+      <div id="donation-scene" class="scene" hidden>
+        <img class="scene-image" src="assets/HOLLY/1.png" alt="Бабушка возле магазина, стакан и урна у входа" draggable="false">
+        <div id="trash-target" class="trash-target" aria-hidden="true"></div>
+        <button id="money-piece" class="money-piece" type="button" aria-label="Перетащить деньги в урну">
+          <span class="money-model" aria-hidden="true">
+            <img class="money-face money-front" src="assets/HOLLY/money.png" alt="" draggable="false">
+            <img class="money-face money-back" src="assets/HOLLY/money.png" alt="" draggable="false">
+            <img class="money-face money-edge" src="assets/HOLLY/money.png" alt="" draggable="false">
+          </span>
+        </button>
+        <span id="blessing" class="blessing" hidden>благословение+</span>
+      </div>
+      <div id="lamps-scene" class="scene" hidden>
+        <img class="scene-image" src="assets/HOLLY/2.png" alt="Коврик с кнопками" draggable="false">
+        <div id="lamp-buttons" class="lamp-buttons"></div>
+      </div>
+      <div id="cards-scene" class="scene" hidden>
+        <img class="scene-image" src="assets/HOLLY/3.png" alt="Храм" draggable="false">
+        <div id="card-grid" class="card-grid"></div>
+      </div>
+    </div>
+  </section>
+  <section id="success-dialog" class="success-dialog" role="dialog" aria-modal="true" aria-labelledby="success-title" hidden>
+    <h2 id="success-title">УСПЕХ</h2>
+    <p id="completion-message" class="completion-message" hidden>роздравля., вы сегодня раскаялись, приходите снова завтра, благослови вас господь слава всевышнему</p>
+    <button id="continue-activity" class="redeem" type="button">продолжить</button>
+  </section>
+  <div id="faith-effects" class="faith-effects" aria-hidden="true"></div>
+  <img id="holy-cursor" class="holy-cursor" src="assets/HOLLY/cursore.png" alt="" aria-hidden="true" draggable="false" hidden>
+</body>
+</html>
