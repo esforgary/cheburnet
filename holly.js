@@ -1,7 +1,8 @@
 (() => {
   'use strict';
 
-  const redeem = document.querySelector('.faith-panel > .redeem');
+  const redeem = document.querySelector('.faith-actions > .redeem');
+  const passButton = document.getElementById('pass-button');
   const modal = document.getElementById('activity-modal');
   const scenes = document.getElementById('journey-scenes');
   const donation = document.getElementById('donation-scene');
@@ -49,6 +50,7 @@
   }
 
   function setProgress(percent) {
+    passButton.hidden = percent !== 99;
     progress.setAttribute('aria-valuenow', String(percent));
     fill.style.width = `${percent}%`;
     value.textContent = `${percent}%`;
@@ -400,6 +402,90 @@
     if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
   });
+
+  const pass = document.getElementById('pass');
+  const days = pass.querySelector('.pass-days');
+  const rewards = ['Венок', 'Яндекс Плюс', 'Святой источник', 'Золотые купола', 'Свечи', 'АК-47 | Азимов', 'Крестик'];
+  const claimKey = 'holly.pass.day1';
+  rewards.forEach((name, index) => {
+    const day = index + 1;
+    const item = document.createElement('li');
+    item.innerHTML = `День ${day}
+      <img src="assets/HOLLY/pass/${day}.png" alt="${name}" loading="lazy">
+      <button class="redeem" disabled>Закрыто</button>`;
+    days.append(item);
+  });
+  const claim = days.querySelector('button');
+  function markClaimed() {
+    claim.disabled = true;
+    claim.textContent = '✓ Получено';
+  }
+  claim.disabled = false;
+  claim.textContent = 'Забрать';
+  try {
+    if (localStorage.getItem(claimKey)) markClaimed();
+  } catch { /* Storage may be unavailable in private browsing. */ }
+  claim.onclick = () => {
+    markClaimed();
+    try { localStorage.setItem(claimKey, '1'); } catch { /* Keep session state. */ }
+  };
+
+  const cinema = pass.querySelector('.cinema');
+  const video = cinema.querySelector('video');
+  const skip = cinema.querySelector('.skip');
+  const legend = cinema.querySelector('.legend');
+  const pray = document.getElementById('pray');
+  let frame;
+  let playback = 0;
+
+  function fadeVideo() {
+    const remaining = Number.isFinite(video.duration) ? video.duration - video.currentTime : Infinity;
+    const level = Math.max(0, Math.min(1, video.currentTime / .65, remaining / .8));
+    video.style.opacity = level;
+    video.volume = level;
+    frame = requestAnimationFrame(fadeVideo);
+  }
+
+  function stopVideo() {
+    playback++;
+    cancelAnimationFrame(frame);
+    video.pause();
+  }
+
+  function reveal() {
+    stopVideo();
+    video.hidden = skip.hidden = true;
+    legend.hidden = false;
+    legend.querySelector('button').focus();
+  }
+
+  function returnToPass() {
+    stopVideo();
+    cinema.hidden = true;
+    pass.querySelector('.pass-content').hidden = false;
+    if (pass.open) pray.focus();
+  }
+
+  passButton.onclick = () => pass.showModal();
+  pass.querySelector('.pass-close').onclick = () => pass.close();
+  pass.onclose = returnToPass;
+  legend.querySelector('button').onclick = returnToPass;
+  skip.onclick = video.onended = reveal;
+  pray.onclick = () => {
+    const attempt = ++playback;
+    pass.querySelector('.pass-content').hidden = true;
+    cinema.hidden = video.hidden = skip.hidden = false;
+    legend.hidden = true;
+    skip.textContent = 'Пропустить';
+    skip.focus();
+    video.currentTime = 0;
+    fadeVideo();
+    video.play().catch(() => {
+      if (attempt !== playback) return;
+      stopVideo();
+      skip.textContent = 'Ролик недоступен · Показать награду';
+    });
+  };
 
   const cursor = document.getElementById('holy-cursor');
   cursor.decode().then(() => {

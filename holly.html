@@ -6,8 +6,8 @@
   <script src="site-loading.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ОНЛАЙН-ХРАМ</title>
-  <link rel="stylesheet" href="holly.css?v=6">
-  <script src="holly.js?v=4" defer></script>
+  <link rel="stylesheet" href="holly.css?v=7">
+  <script src="holly.js?v=5" defer></script>
 </head>
 <body>
   <a class="back" href="index.html">← Назад</a>
@@ -18,9 +18,34 @@
         <div class="faith-fill"></div>
         <span class="faith-value">0%</span>
       </div>
-      <button class="redeem" type="button">искупиться</button>
+      <div class="faith-actions">
+        <button class="redeem" type="button">искупиться</button>
+        <button class="redeem" id="pass-button" aria-label="Батл-пасс" aria-haspopup="dialog" hidden>☦︎</button>
+      </div>
     </section>
   </main>
+  <dialog id="pass" aria-labelledby="pass-title">
+    <button class="pass-close" aria-label="Закрыть" autofocus>×</button>
+    <div class="pass-content">
+      <h2 id="pass-title">Батл-пасс</h2>
+      <div class="faith-progress" role="progressbar" aria-label="Прогресс батл-пасса" aria-valuenow="67">
+        <div class="faith-fill" style="width:67%"></div>
+        <span class="faith-value">67%</span>
+      </div>
+      <ol class="pass-days"></ol>
+      <button class="redeem" id="pray">помолиться</button>
+    </div>
+    <div class="cinema" hidden>
+      <video playsinline preload="none" src="assets/HOLLY/pass/krutka.mp4"></video>
+      <button class="skip">Пропустить</button>
+      <div class="legend" hidden>
+        <img src="assets/HOLLY/pass/8.png" alt="">
+        <div class="stars" aria-label="5 звёзд"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <h3>отче наш</h3>
+        <button class="redeem">продолжить</button>
+      </div>
+    </div>
+  </dialog>
   <div class="clouds" aria-hidden="true">
     <img class="cloud cloud-one" src="assets/HOLLY/sky/1.png" alt="" width="1200" height="608" draggable="false">
     <img class="cloud cloud-two" src="assets/HOLLY/sky/2.png" alt="" width="1920" height="911" draggable="false">

@@ -87,7 +87,7 @@ h1 {
   .cloud { animation-duration: .01s; }
 }
 
-.is-playing .back, .is-playing .clouds, .is-playing .faith-panel > .redeem { display: none; }
+.is-playing .back, .is-playing .clouds, .is-playing .faith-actions { display: none; }
 .is-playing .faith-panel { position: fixed; top: 16px; left: 20px; z-index: 60; width: min(300px, calc(100vw - 90px)); text-align: left; }
 .is-playing .faith-panel h1 { margin: 0 0 7px; font: 14px Arial, sans-serif; color: #fff; text-shadow: 0 1px 2px #000; }
 .is-playing .faith-progress { height: 30px; }
@@ -156,4 +156,138 @@ h1 {
   .money-model { animation-duration: 9s; }
   .prayer-card, .card-turn, .faith-fill { transition-duration: .01s; }
   .cards-shuffling .prayer-card { animation-duration: .01s; animation-delay: 0s; }
+}
+/* Seven-day pass */
+.faith-actions { display: flex; gap: 10px; }
+
+#pass-button {
+  flex: 0 0 58px;
+  height: 58px;
+  color: white;
+  font: 34px "Segoe UI Symbol", serif;
+  background: linear-gradient(#ff9988, #e44338 48%, #b51a16 51%, #ed5242);
+  border-color: #9c201b;
+  text-shadow: 0 1px 2px #680800;
+}
+#pass {
+  width: min(1120px, 96vw);
+  max-width: 96vw;
+  max-height: 94dvh;
+  padding: clamp(14px, 3vw, 36px);
+  border: 4px double #b99741;
+  border-radius: 10px;
+  background: linear-gradient(#fffdf3, #f8edcc);
+  box-shadow: 0 12px 48px #16314466;
+  color: #745418;
+  text-align: center;
+}
+#pass::backdrop { background: #19355270; }
+.custom-cursor-ready #pass, .custom-cursor-ready #pass * { cursor: auto !important; }
+.custom-cursor-ready #pass button:enabled { cursor: pointer !important; }
+body:has(#pass[open]) .holy-cursor { display: none; }
+.pass-close, .skip {
+  position: absolute;
+  z-index: 2;
+  right: 12px;
+  top: 12px;
+  background: #21160699;
+  color: white;
+  border: 1px solid #fff9;
+  border-radius: 5px;
+  height: 36px;
+  min-width: 36px;
+  font-size: 24px;
+}
+.pass-content h2 { margin: 0 0 18px; font-size: clamp(26px,4vw,40px); }
+#pass .faith-progress { height: 32px; }
+#pass .faith-value { font-size: 18px; }
+.pass-days {
+  display: grid;
+  grid-template-columns: repeat(7,minmax(0,1fr));
+  gap: 10px;
+  margin: 22px 0 4px;
+  list-style: none;
+  padding: 0;
+}
+.pass-days li {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #bcae8c;
+  background: linear-gradient(white,#eee7d6);
+  font-weight: bold;
+}
+.pass-days li:first-child { border-color: #d6991f; background: #ffe8a0; box-shadow: 0 0 12px #ecae4866; }
+.pass-days img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: white; margin-top: 8px; }
+.pass-days button { margin-top: 8px; min-height: 36px; font-size: 15px; padding: 0; }
+.pass-days button:disabled { background: #e4e0d7; color: #635e54; border-color: #c8c0af; }
+.pass-days li:first-child button:disabled { background: #d9eabd; color: #395321; }
+#pray, .legend button { max-width: 340px; margin-inline: auto; }
+@media (max-width: 940px) { .pass-days { grid-template-columns: repeat(4,minmax(0,1fr)); } }
+@media (max-width: 600px) {
+  #pass-button { flex-basis: 52px; height: 52px; }
+  .pass-content h2 { margin-bottom: 10px; }
+  .pass-days { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; margin: 10px 0 0; }
+  #pray { margin-top: 10px; }
+  .pass-days li { padding: 4px; }
+  .pass-days button { font-size: 12px; }
+  .pass-days img { max-height: 11dvh; }
+}
+#pass:has(.cinema:not([hidden])) {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  background: black;
+  overflow: hidden;
+  animation: cinema-in .35s ease;
+}
+.cinema, .cinema video, .legend { width: 100%; height: 100%; }
+.cinema video { display: block; object-fit: contain; }
+.skip { right: 58px; font-size: 15px; padding-inline: 14px; }
+.legend {
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse, #823303, #200c05 65%, black);
+  animation: cinema-in .35s;
+}
+.legend::before, .legend::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 155vmax;
+  aspect-ratio: 1;
+  background: repeating-conic-gradient(#ff9a19bb 0deg, transparent 4deg 11deg, #ff680055 13deg 18deg);
+  mask-image: radial-gradient(black,transparent 65%);
+  animation: burst .85s .36s both, rays 60s linear infinite;
+}
+.legend::after {
+  background: radial-gradient(closest-side, #fffad1, #ffaf18 16%, #ff6100aa 30%, transparent 62%);
+  animation: burst .75s .38s both;
+}
+.legend img { width: min(90vw,56dvh); animation: color-in 1.15s both; }
+.stars { color: #ffe562; font-size: min(10vw,8dvh); text-shadow: 0 2px 0 #b35500,0 0 12px #ff9200; }
+.stars span { display: inline-block; animation: star-in .38s 1s both; }
+.stars span:nth-child(2) { animation-delay: 1.18s; }
+.stars span:nth-child(3) { animation-delay: 1.36s; }
+.stars span:nth-child(4) { animation-delay: 1.54s; }
+.stars span:nth-child(5) { animation-delay: 1.72s; }
+.legend h3 { margin: 0; color: #fff6cf; text-shadow: 0 2px 6px #622000; font-size: min(11vw,7dvh); animation: cinema-in .5s .8s both; }
+.legend button { animation: cinema-in .4s 2s both; min-height: min(52px,12dvh); }
+@keyframes cinema-in { from { opacity: 0; } }
+@keyframes burst { from { opacity: 0; transform: scale(.15); } 55% { opacity: 1; transform: scale(1.3); } }
+@keyframes rays { to { rotate: 360deg; } }
+@keyframes color-in {
+  0%, 42% { filter: brightness(0); transform: scale(.83); }
+  65% { filter: brightness(1.6); transform: scale(1.06); }
+  100% { filter: drop-shadow(0 0 15px #fff3a7); }
+}
+@keyframes star-in { from { opacity: 0; transform: scale(3) rotate(-30deg); } 70% { transform: scale(.85); } }
+@media (prefers-reduced-motion: reduce) {
+  #pass, #pass *, .legend::before, .legend::after { animation: none !important; }
 }
