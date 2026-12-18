@@ -18,14 +18,20 @@
     return message;
   }
 
-  function waitForAnswer(answer, done) {
-    const thinking = addMessage('bot', 'думает...', 'thinking');
-    setTimeout(() => {
-      thinking.remove();
-      addMessage('bot', answer);
-      done();
-    }, 4000);
+  let firstRequest = true;
+
+  function answer() {
+    retryArea.hidden = true;
+    addMessage('bot', 'Ъ');
+    input.focus();
   }
+
+  retry.addEventListener('click', answer);
+  input.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return;
+    event.preventDefault();
+    form.requestSubmit();
+  });
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -33,19 +39,22 @@
     if (!question || send.disabled) return;
     addMessage('user', question);
     input.value = '';
+    if (!firstRequest) return answer();
+    firstRequest = false;
     input.disabled = true;
     send.disabled = true;
-    waitForAnswer('извините не удалось вам помочь попробуйте еще ра', () => {
+    const thinking = addMessage('bot', 'Думаю…', 'thinking');
+    const loading = document.createElement('progress');
+    loading.setAttribute('aria-label', 'Загрузка ответа');
+    thinking.append(loading);
+    messages.scrollTop = messages.scrollHeight;
+    setTimeout(() => {
+      thinking.remove();
+      addMessage('bot', 'Не удалось обработать запрос. Попробуйте ещё раз.');
+      input.disabled = false;
+      send.disabled = false;
       retryArea.hidden = false;
       retry.focus();
-    });
-  });
-
-  retry.addEventListener('click', () => {
-    retryArea.hidden = true;
-    retry.disabled = true;
-    waitForAnswer('ъ', () => {
-      retry.disabled = false;
-    });
+    }, 4000);
   });
 })();

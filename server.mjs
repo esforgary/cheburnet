@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
-const publicFiles = new Set(['index.html', 'ds.css', 'ds.js', 'ut.html', 'ut.js', 'games.html', 'ruscraft.html', 'ruscraft.css', 'ruscraft.js', 'freemoney.html', 'freemoney.css', 'freemoney.js', 'freemoney-state.js', 'market.html', 'market.css', 'market.js', 'market-products.js', 'gpt.html', 'gpt.css', 'gpt.js', 'error488.html', 'error488.css', 'error488.js', 'anus.html', 'anus.css', 'anus.js', 'holly.html', 'holly.css', 'holly.js', 'tt.css', 'tt.js', 'pc.html', 'pc.css', 'pc.js', 'pms.html', 'pms.css', 'pms.js']);
+const publicFiles = new Set(['index.html', 'ds.css', 'ds.js', 'ut.html', 'ut.js', 'games.html', 'ruscraft.html', 'ruscraft.css', 'ruscraft.js', 'freemoney.html', 'freemoney.css', 'freemoney.js', 'freemoney-state.js', 'market.html', 'market.css', 'market.js', 'market-products.js', 'gpt.html', 'gpt.css', 'neuro-chat.js', 'error488.html', 'error488.css', 'error488.js', 'anus.html', 'anus.css', 'anus.js', 'holly.html', 'holly.css', 'holly.js', 'tt.css', 'tt.js', 'pc.html', 'pc.css', 'pc.js', 'pms.html', 'pms.css', 'pms.js']);
 const contentTypes = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
